@@ -1,0 +1,779 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>CBS Logistics Limited</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="CBS Logistics Limited – Cold chain logistics, agricultural value addition and global tea export solutions since 2017.">
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+<link href="https://unpkg.com/aos@2.3.4/dist/aos.css" rel="stylesheet">
+
+<style>
+:root{
+--green:#add136;
+--teal:#006a5d;
+--gold:#f4c430;
+--dark:#0e0e0e;
+--light:#f9f9f9;
+--whatsapp:#25D366;
+}
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Poppins',sans-serif}
+body{background:#fff;color:#1e1e1e;line-height:1.65}
+section{padding:90px 60px}
+h1{font-size:3rem}
+h2{text-align:center;font-size:2.4rem;color:var(--teal);margin-bottom:20px}
+h3{color:var(--teal);margin:30px 0 10px}
+p{max-width:1000px;margin:0 auto 16px;text-align:center}
+.btn{background:var(--gold);border:none;border-radius:30px;padding:14px 32px;font-weight:700;cursor:pointer}
+
+/* NAV */
+.navbar{
+position:sticky;top:0;z-index:1000;
+padding:16px 60px;
+display:flex;justify-content:space-between;align-items:center;
+background:linear-gradient(270deg,var(--teal),#014c44,var(--green));
+}
+.nav-brand{display:flex;align-items:center;gap:12px;color:white;font-weight:700;text-decoration:none}
+.nav-brand img{height:42px}
+.menu-toggle{font-size:1.8rem;color:white;cursor:pointer}
+.nav-links{
+position:absolute;top:100%;right:40px;
+background:#014c44;display:none;
+flex-direction:column;gap:16px;
+padding:22px;border-radius:14px;
+}
+.nav-links.show{display:flex}
+.nav-link{color:white;text-decoration:none;font-weight:600}
+
+/* HERO */
+.hero{position:relative;min-height:100vh;display:flex;align-items:center;justify-content:center;color:white;overflow:hidden}
+.hero-slide{position:absolute;inset:0;opacity:0;transition:opacity 1.5s}
+.hero-slide.active{opacity:1}
+.hero-slide img,.hero-slide video{width:100%;height:100%;object-fit:cover}
+.hero::after{content:"";position:absolute;inset:0;background:rgba(0,0,0,.65)}
+.hero-content{z-index:2;text-align:center}
+
+/* GRID */
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:30px;margin-top:40px}
+
+/* IMAGE CARD */
+.image-card{
+background:#fff;border-radius:18px;
+box-shadow:0 15px 35px rgba(0,0,0,.12);
+overflow:hidden;transition:.4s;
+}
+.image-card:hover{transform:translateY(-10px);box-shadow:0 25px 50px rgba(0,0,0,.18)}
+.image-card img{width:100%;height:220px;object-fit:cover}
+.image-card div{text-align:center;padding:20px}
+
+/* SERVICES */
+.service-icon{font-size:2rem;color:var(--teal);margin-bottom:10px;transition:.4s}
+.image-card:hover .service-icon{transform:scale(1.15) rotate(-6deg);color:var(--gold)}
+.service-more{display:none;font-size:.9rem;color:#444}
+.image-card.active .service-more{display:block}
+
+/* ICON CARD */
+.icon-card{background:#f9f9f9;padding:30px;border-radius:20px;box-shadow:0 10px 30px rgba(0,0,0,.08);text-align:center}
+.icon-card i{font-size:2.4rem;color:var(--teal);margin-bottom:14px}
+
+/* ABOUT SLIDER */
+.about-wrapper{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
+.about-slider{position:relative;height:320px;border-radius:18px;overflow:hidden}
+.about-slide{position:absolute;inset:0;opacity:0;transition:1.2s}
+.about-slide.active{opacity:1}
+.about-slide img{width:100%;height:100%;object-fit:cover}
+
+/* CROPS */
+.crop-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:25px}
+.crop-item{background:#fff;border-radius:14px;box-shadow:0 10px 25px rgba(0,0,0,.1);transition:.35s}
+.crop-item:hover{transform:translateY(-8px)}
+.crop-item img{width:100%;height:170px;object-fit:cover}
+.crop-item h4{text-align:center;padding:12px;background:linear-gradient(90deg,var(--teal),var(--green));color:white}
+
+/* TABLE */
+.table-wrap{overflow-x:auto;margin-top:30px}
+table{width:100%;border-collapse:collapse;min-width:900px}
+thead{background:var(--teal);color:white}
+th,td{padding:14px;border:1px solid #ddd}
+
+/* PROCESS */
+.process-box{max-width:1100px;margin:50px auto;background:var(--light);padding:40px;border-radius:24px}
+.process-steps{display:flex;justify-content:space-between;position:relative}
+.process-steps::before{content:"";position:absolute;top:50%;left:0;right:0;height:6px;background:#ddd}
+.progress{position:absolute;top:50%;left:0;height:6px;background:var(--gold);width:0%}
+.step{width:60px;height:60px;border-radius:50%;background:#ddd;display:flex;align-items:center;justify-content:center;font-size:1.4rem;cursor:pointer;z-index:2}
+.step.active{background:var(--teal);color:white}
+.step.done{background:var(--gold)}
+
+/* FOOTER */
+.footer{background:var(--dark);color:#ddd;padding:90px 60px 30px;border-top-left-radius:60px;border-top-right-radius:60px}
+.footer-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:40px}
+.footer-logo img{max-width:160px}
+.footer h4{color:var(--gold)}
+.footer a{color:#ddd;text-decoration:none;display:block;margin-bottom:8px}
+.footer-bottom{text-align:center;border-top:1px solid #333;padding-top:20px;margin-top:40px;font-size:.85rem}
+
+.whatsapp-float{
+position:fixed;
+bottom:22px;
+right:22px;
+background:var(--whatsapp);
+width:58px;
+height:58px;
+border-radius:50%;
+display:flex;
+align-items:center;
+justify-content:center;
+font-size:2rem;
+color:white;
+text-decoration:none;
+animation:pulse 1.8s infinite;
+}
+
+@keyframes pulse{
+0%{transform:scale(1)}
+50%{transform:scale(1.15)}
+100%{transform:scale(1)}
+}
+
+
+@media(max-width:900px){
+section{padding:60px 25px}
+.about-wrapper{grid-template-columns:1fr}
+}
+/* CALL FLOAT */
+.call-float{
+  position:fixed;
+  bottom:90px;
+  right:22px;
+  background:#0a8f08;
+  width:58px;
+  height:58px;
+  border-radius:50%;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:1.8rem;
+  color:white;
+  text-decoration:none;
+  box-shadow:0 0 0 rgba(10,143,8,.7);
+  animation:pulse 2s infinite;
+  z-index:1000;
+}
+.top-bar{
+  position:fixed;
+  top:0;
+  width:100%;
+  background:#006a5d;
+  color:#fff;
+  padding:8px 30px;
+  display:flex;
+  justify-content:center;
+  gap:40px;
+  font-size:.9rem;
+  z-index:2000;
+}
+.navbar{top:36px;}
+
+/* WHATSAPP ANIMATION */
+.whatsapp-float{
+  animation:floatShake 3s infinite;
+}
+
+@keyframes pulse{
+  0%{box-shadow:0 0 0 0 rgba(10,143,8,.6)}
+  70%{box-shadow:0 0 0 20px rgba(10,143,8,0)}
+  100%{box-shadow:0 0 0 0 rgba(10,143,8,0)}
+}
+
+@keyframes floatShake{
+  0%,100%{transform:translateY(0)}
+  50%{transform:translateY(-6px)}
+}
+.top-bar{
+  position:fixed;
+  top:0;
+  width:100%;
+  background:#006a5d;
+  color:#fff;
+  padding:8px 30px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  font-size:.85rem;
+  z-index:2000;
+}
+
+.top-left span{
+  margin-right:18px;
+}
+
+.top-social a{
+  color:#fff;
+  margin-left:14px;
+  font-size:1rem;
+  transition:.3s;
+}
+
+.top-social a:hover{
+  color:#f4c430;
+}
+.navbar{top:38px;}
+.footer-social a{
+  font-size:1.4rem;
+  margin-right:15px;
+  color:#ddd;
+  transition:.3s;
+}
+
+.footer-social a:hover{
+  color:var(--gold);
+}
+/* ===== PICTORIAL SEGMENT ===== */
+
+#gallery{
+  background:#f9f9f9;
+}
+
+.gallery-wrapper{
+  position:relative;
+  overflow:hidden;
+  margin-top:40px;
+}
+
+.gallery-track{
+  display:flex;
+  gap:25px;
+  transition:transform .7s ease;
+}
+
+.gallery-item{
+  min-width:280px;
+  position:relative;
+  border-radius:18px;
+  overflow:hidden;
+  box-shadow:0 15px 40px rgba(0,0,0,.15);
+  cursor:pointer;
+}
+
+.gallery-item img,
+.gallery-item video{
+  width:100%;
+  height:260px;
+  object-fit:cover;
+  display:block;
+}
+
+.gallery-item span{
+  position:absolute;
+  bottom:0;
+  width:100%;
+  padding:14px;
+  background:rgba(0,0,0,.6);
+  color:#fff;
+  font-weight:600;
+  text-align:center;
+}
+
+.gallery-btn{
+  position:absolute;
+  top:50%;
+  transform:translateY(-50%);
+  background:rgba(0,0,0,.6);
+  border:none;
+  color:white;
+  font-size:2rem;
+  padding:10px 16px;
+  cursor:pointer;
+  border-radius:50%;
+  z-index:5;
+}
+
+.gallery-btn.left{left:10px}
+.gallery-btn.right{right:10px}
+
+/* Lightbox */
+.lightbox{
+  position:fixed;
+  inset:0;
+  background:rgba(0,0,0,.9);
+  display:none;
+  align-items:center;
+  justify-content:center;
+  z-index:3000;
+}
+
+.lightbox img{
+  max-width:90%;
+  max-height:90%;
+}
+
+.lightbox .close{
+  position:absolute;
+  top:20px;
+  right:30px;
+  font-size:3rem;
+  color:white;
+  cursor:pointer;
+}
+
+</style>
+</head>
+
+<body>
+<div class="top-bar">
+  <div class="top-left">
+    <span>📞 +254 728 608 401</span>
+    <span>✉ info@cbs-l.com</span>
+    <span>🌍 Exporting Worldwide</span>
+  </div>
+
+  <div class="top-social">
+    <a href="https://www.facebook.com/profile.php?id=61586586574551" target="_blank"><i class="fab fa-facebook-f"></i></a>
+    <a href="https://linkein.com/company/yourpage" target="_blank"><i class="fab fa-linkedin-in"></i></a>
+    <a href="https://tiktk.com/@yourpage" target="_blank"><i class="fab fa-tiktok"></i></a>
+    <a href="https://twitser.com/yourpage" target="_blank"><i class="fab fa-x-twitter"></i></a>
+  </div>
+</div>
+
+<nav class="navbar">
+<a class="nav-brand" href="#">
+<img src="png_cbsl_logo_-removebg-preview.png">
+<span>CBS Logistics Limited</span>
+</a>
+<div class="menu-toggle" onclick="navLinks.classList.toggle('show')"><i class="fas fa-bars"></i></div>
+<div class="nav-links" id="navLinks">
+<a class="nav-link" href="#about">About</a>
+<a class="nav-link" href="#services">Services</a>
+<a class="nav-link" href="#crops">Crops</a>
+<a class="nav-link" href="#tea">Tea Export</a>
+<a class="nav-link" href="#contact">Contact</a>
+  <a class="nav-link" href="#business">Business Units</a> <!-- NEW -->
+</div>
+</nav>
+
+<section class="hero">
+<div class="hero-slide active"><img src="https://images.pexels.com/photos/264537/pexels-photo-264537.jpeg"></div>
+<div class="hero-slide"><img src="https://images.pexels.com/photos/906494/pexels-photo-906494.jpeg"></div>
+<div class="hero-slide"><video autoplay muted loop><source src="https://cdn.pixabay.com/video/2020/08/03/46541-451078731_large.mp4"></video></div>
+<div class="hero-content">
+<h1>Optimising Agricultural Value Chains</h1>
+<p>Cold Chain • Processing • Packaging • Export</p>
+</div>
+</section>
+
+<section id="about">
+<h2>About CBS Logistics Limited</h2>
+<div class="about-wrapper">
+<div class="about-slider">
+<div class="about-slide active"><img src="https://images.pexels.com/photos/2889442/pexels-photo-2889442.jpeg"></div>
+<div class="about-slide"><img src="https://images.pexels.com/photos/2382894/pexels-photo-2382894.jpeg"></div>
+<div class="about-slide"><img src="https://images.pexels.com/photos/4198023/pexels-photo-4198023.jpeg"></div>
+</div>
+
+<div>
+<p>CBS Logistics Limited was established in 2017 as a logistics company catering to the needs of growers who needed their produce to get to the markets in good time and in the right condition offering cold chain refrigeration solutions.
+We have since then opened different arms as we are committed to optimizing the fresh produce industry and other agricultural value chains to create wealth for our growers.
+We bring our expertise in production, processing and value addition and logistics easing the players processes in the fields.
+.</p>
+<p>Our Farm to Fork models are curated to support our growers with technical support and automating their farms to produce quality produce,reduce the post-harvest losses by having the best state of the art cold chain storage facilities and processing units to process the produce.
+Our experts in agronomy,engineering ,biotechnology,environmental experts work together to ensure that farmers are well supported to maximise their production and maintain the environment.
+</p>
+<p>We are keen on sustainable farming and our reforestation team is always supplying our growers with indigenous trees to plant in our farms to maintain a low carbon footprint in our ecosystem.</p>
+</div>
+</div>
+<div class="grid">
+<div class="icon-card"><i class="fas fa-bullseye"></i><h3>Mission</h3><p>At CBS Logistics we aim to intertwin all our teams of experts from our different arms ensuring production maintains good agricultural practices that are safe and up to par with the Global markets as we export our produce all over the world. Our state-of-the-art packhouses are ISO.. approved ,HACCP ensuring we have minimal post harvest losses etc (will clarify on this). Our Logistics and forwarding teams ensure that our clients receive their consignments in good time and in the right conditions..</p></div>
+<div class="icon-card"><i class="fas fa-eye"></i><h3>Vision</h3><p>Our vision is to ensure African growers both small and large scale growers are maximising the use of their land and increase the social economic impact of growers one farm at a time..</p></div>
+<div class="icon-card"><i class="fas fa-leaf"></i><h3>Sustainability</h3><p>Responsible farming & environmental conservation.</p></div>
+</div>
+</section>
+<section id="gallery">
+<h2>Our Operations</h2>
+<p>From farm production to global exports — visual proof of our integrated model.</p>
+
+<div class="gallery-wrapper">
+
+  <div class="gallery-track">
+
+    <div class="gallery-item">
+      <img loading="lazy" src="chives.jpeg">
+      <img loading="lazy" src="chives2.jpeg">
+      <span>Farm Production</span>
+    </div>
+
+    <div class="gallery-item">
+      <img loading="lazy" src="https://i.pinimg.com/736x/43/b6/c4/43b6c4b7687230b885c5ebbc154456cc.jpg">
+      <img loading="lazy" src="https://i.pinimg.com/736x/de/59/25/de59257ca6bc39c5e6a4cd2b2462911a.jpg">
+      <span>Harvesting</span>
+    </div>
+
+    <div class="gallery-item">
+      <img loading="lazy" src="https://i.pinimg.com/474x/27/91/70/279170b1d4d7959f63cdad9ab0191fa2.jpg">
+      <img loading="lazy" src="https://i.pinimg.com/736x/54/b5/f7/54b5f7f7d940af098aeb7b2a2f984c7f.jpg">
+      <span>Cold Storage Facilities</span>
+    </div>
+
+    <div class="gallery-item">
+      <img loading="lazy" src="https://images.pexels.com/photos/4483610/pexels-photo-4483610.jpeg">
+      <img loading="lazy" src="https://i.pinimg.com/1200x/8d/15/e6/8d15e66f75eee26cda00ffe3562a5b94.jpg">
+      <span>Processing & Packing</span>
+    </div>
+
+    <div class="gallery-item">
+      <img loading="lazy" src="https://i.pinimg.com/1200x/7e/36/5f/7e365fb0adbd4f1e0981bb6ba5bc7f2b.jpg">
+      <img loading="lazy" src="https://i.pinimg.com/1200x/76/0c/06/760c06e872599bd52a0b28ef3b06b011.jpg">
+      <span>Refrigerated Transport</span>
+    </div>
+
+  </div>
+
+  <button class="gallery-btn left">&#10094;</button>
+  <button class="gallery-btn right">&#10095;</button>
+
+</div>
+
+<!-- Lightbox -->
+<div class="lightbox" id="lightbox">
+  <span class="close">&times;</span>
+  <img id="lightboxImg">
+</div>
+</section>
+
+<section id="services">
+<h2>Our Services</h2>
+<div class="grid">
+<div class="image-card"><img src="https://images.pexels.com/photos/906494/pexels-photo-906494.jpeg"><div><i class="fas fa-snowflake service-icon"></i><h4>Cold Chain Logistics</h4><div class="service-more">Temperature-controlled storage and transport.</div><button class="btn" onclick="toggleService(this)">Read more</button></div></div>
+<div class="image-card"><img src="https://images.pexels.com/photos/4483610/pexels-photo-4483610.jpeg"><div><i class="fas fa-industry service-icon"></i><h4>Processing & Packaging</h4><div class="service-more">Cleaning, grading and export packaging.</div><button class="btn" onclick="toggleService(this)">Read more</button></div></div>
+<div class="image-card"><img src="https://images.pexels.com/photos/2382894/pexels-photo-2382894.jpeg"><div><i class="fas fa-seedling service-icon"></i><h4>Farmer Support</h4><div class="service-more">Training and agronomy support.</div><button class="btn" onclick="toggleService(this)">Read more</button></div></div>
+<div class="image-card"><img src="https://images.pexels.com/photos/3184465/pexels-photo-3184465.jpeg"><div><i class="fas fa-file-export service-icon"></i><h4>Export Documentation</h4><div class="service-more">Compliance & trade paperwork.</div><button class="btn" onclick="toggleService(this)">Read more</button></div></div>
+<div class="image-card"><img src="https://images.pexels.com/photos/3184418/pexels-photo-3184418.jpeg"><div><i class="fas fa-globe service-icon"></i><h4>Market Access</h4><div class="service-more">Connecting growers to buyers.</div><button class="btn" onclick="toggleService(this)">Read more</button></div></div>
+<div class="image-card"><img src="https://images.pexels.com/photos/3184291/pexels-photo-3184291.jpeg"><div><i class="fas fa-recycle service-icon"></i><h4>Sustainability Programs</h4><div class="service-more">Climate-smart initiatives.</div><button class="btn" onclick="toggleService(this)">Read more</button></div></div>
+</div>
+</section>
+<!-- ===== BUSINESS SECTIONS START ===== -->
+
+<section id="business">
+<h2>Our Business Divisions</h2>
+<div class="grid">
+<div class="icon-card">
+<i class="fas fa-warehouse"></i>
+<h3>Cold Chain Infrastructure</h3>
+<p>Temperature-controlled storage and refrigerated transport to preserve freshness and quality.</p>
+</div>
+<div class="icon-card">
+<i class="fas fa-industry"></i>
+<h3>Processing & Value Addition</h3>
+<p>Cleaning, grading, drying, packing and preparation for local and export markets.</p>
+</div>
+<div class="icon-card">
+<i class="fas fa-ship"></i>
+<h3>Export & Trade Logistics</h3>
+<p>End-to-end export handling including documentation, compliance and shipping.</p>
+</div>
+<div class="icon-card">
+<i class="fas fa-seedling"></i>
+<h3>Grower Support Programs</h3>
+<p>Training, aggregation models, quality standards and guaranteed market access.</p>
+</div>
+</div>
+</section>
+
+<section id="model">
+<h2>How We Do Business</h2>
+<p>
+CBS Logistics operates an integrated <strong>Farm-to-Fork business model</strong>, ensuring efficiency,
+traceability and value maximization across the entire agricultural supply chain.
+</p>
+<div class="grid">
+<div class="icon-card"><i class="fas fa-tractor"></i><h3>Production</h3><p>Working directly with farmers to ensure quality and consistency.</p></div>
+<div class="icon-card"><i class="fas fa-box"></i><h3>Aggregation</h3><p>Centralized collection, grading and cold storage.</p></div>
+<div class="icon-card"><i class="fas fa-cogs"></i><h3>Processing</h3><p>Value addition aligned to buyer specifications.</p></div>
+<div class="icon-card"><i class="fas fa-globe"></i><h3>Global Markets</h3><p>Export logistics and international buyer connections.</p></div>
+</div>
+</section>
+
+<section id="why-us">
+<h2>Why Choose CBS Logistics</h2>
+<div class="grid">
+<div class="image-card"><div><i class="fas fa-check-circle service-icon"></i><h4>End-to-End Control</h4><p>We manage every step from farm to destination.</p></div></div>
+<div class="image-card"><div><i class="fas fa-snowflake service-icon"></i><h4>Cold Chain Expertise</h4><p>Reduced post-harvest losses and preserved quality.</p></div></div>
+<div class="image-card"><div><i class="fas fa-balance-scale service-icon"></i><h4>Compliance Ready</h4><p>Export standards, traceability and certifications.</p></div></div>
+<div class="image-card"><div><i class="fas fa-handshake service-icon"></i><h4>Trusted Partnerships</h4><p>Long-term relationships with growers and buyers.</p></div></div>
+</div>
+</section>
+
+<section id="partners">
+<h2>Who We Work With</h2>
+<div class="grid">
+<div class="icon-card"><i class="fas fa-users"></i><h3>Smallholder Farmers</h3><p>Organized into structured supply programs.</p></div>
+<div class="icon-card"><i class="fas fa-building"></i><h3>Processors</h3><p>Licensed and quality-certified processing partners.</p></div>
+<div class="icon-card"><i class="fas fa-store"></i><h3>Retail & Wholesalers</h3><p>Local and international buyers.</p></div>
+<div class="icon-card"><i class="fas fa-ship"></i><h3>Logistics Partners</h3><p>Air, sea and inland transport providers.</p></div>
+</div>
+</section>
+
+<section id="compliance">
+<h2>Quality & Compliance</h2>
+<p>
+CBS Logistics adheres to strict quality assurance, food safety and export compliance requirements
+to meet international market standards.
+</p>
+<div class="grid">
+<div class="icon-card"><i class="fas fa-certificate"></i><h3>Quality Grading</h3><p>Standardized inspection and grading processes.</p></div>
+<div class="icon-card"><i class="fas fa-barcode"></i><h3>Traceability</h3><p>Batch tracking from farm to export.</p></div>
+<div class="icon-card"><i class="fas fa-file-alt"></i><h3>Documentation</h3><p>Export permits, certificates and customs paperwork.</p></div>
+</div>
+</section>
+
+<section id="sustainability">
+<h2>Sustainability & ESG</h2>
+<div class="grid">
+<div class="icon-card"><i class="fas fa-leaf"></i><h3>Environmental Protection</h3><p>Reduced waste, efficient energy use and reforestation.</p></div>
+<div class="icon-card"><i class="fas fa-hands-helping"></i><h3>Social Impact</h3><p>Fair farmer pricing and community development.</p></div>
+<div class="icon-card"><i class="fas fa-chart-line"></i><h3>Economic Growth</h3><p>Improved incomes through value addition.</p></div>
+</div>
+</section>
+
+<section id="markets">
+<h2>Markets We Serve</h2>
+<div class="grid">
+<div class="icon-card"><i class="fas fa-map-marker-alt"></i><h3>Africa</h3><p>Regional and intra-African trade.</p></div>
+<div class="icon-card"><i class="fas fa-plane"></i><h3>Middle East</h3><p>Fresh produce and tea exports.</p></div>
+<div class="icon-card"><i class="fas fa-euro-sign"></i><h3>Europe</h3><p>Premium quality and specialty crops.</p></div>
+<div class="icon-card"><i class="fas fa-globe-asia"></i><h3>Asia</h3><p>Tea and specialty agricultural products.</p></div>
+</div>
+</section>
+
+<section id="cta">
+<h2>Do Business With Us</h2>
+<p>Looking to source, export, or partner with a trusted agricultural logistics company?</p>
+<div style="text-align:center">
+<a href="#contact" class="btn">Contact CBS Logistics</a>
+</div>
+</section>
+
+<!-- ===== BUSINESS SECTIONS END ===== -->
+
+<section id="crops">
+<h2>Crops We Export</h2>
+<h3>Fruits</h3>
+<div class="crop-grid">
+<div class="crop-item"><img src="https://i.pinimg.com/736x/eb/4b/5a/eb4b5a7c9480884eddf9ee9460aa4392.jpg"><h4>Avocados</h4></div>
+<div class="crop-item"><img src="https://i.pinimg.com/736x/0a/13/52/0a135298f59dc74dee68471441dee758.jpg"><h4>Mangoes</h4></div>
+<div class="crop-item"><img src="https://i.pinimg.com/736x/41/fb/27/41fb275d1eb30c41fc680917cb78d297.jpg"><h4>Pineapples</h4></div>
+<div class="crop-item"><img src="https://i.pinimg.com/736x/d1/bd/1f/d1bd1fbd29e26ae20a045c38e650feb6.jpg"><h4>Passion Fruits</h4></div>
+</div>
+
+<h3>Vegetables</h3>
+<div class="crop-grid">
+<div class="crop-item"><img src="https://i.pinimg.com/1200x/96/d3/15/96d3151f0f3135c774b44bf762e5a81e.jpg"><h4>Okra</h4></div>
+<div class="crop-item"><img src="https://i.pinimg.com/736x/e9/7b/ba/e97bba6895480cc46a2607af6334f1e3.jpg"><h4>Broccoli</h4></div>
+<div class="crop-item"><img src="https://i.pinimg.com/1200x/2c/12/c5/2c12c5dea3a590c7b1803691da318198.jpg"><h4>Spinach</h4></div>
+<div class="crop-item"><img src="https://i.pinimg.com/736x/eb/1e/64/eb1e642e8dbfea4c51b7f631dfefbce9.jpg"><h4>Cabbage</h4></div>
+</div>
+
+<h3>Herbs</h3>
+<div class="crop-grid">
+<div class="crop-item"><img src="https://i.pinimg.com/1200x/7f/eb/8d/7feb8d8df2cdd303526ab0cd245245ec.jpg"><h4>Rosemary</h4></div>
+<div class="crop-item"><img src="https://i.pinimg.com/736x/93/d9/1a/93d91a5a8f7a3a8eb0638ebd418020ac.jpg"><h4>Basil</h4></div>
+<div class="crop-item"><img src="https://i.pinimg.com/736x/6b/1e/be/6b1ebe3c8edfa484e2137717e33b229e.jpg"><h4>Mint</h4></div>
+<div class="crop-item"><img src="https://i.pinimg.com/1200x/2a/96/4e/2a964e95f389de8469f2effc78054c97.jpg"><h4>Coriander</h4></div>
+</div>
+
+<h3>Speciality Crops</h3>
+<div class="crop-grid">
+<div class="crop-item"><img src="https://i.pinimg.com/1200x/b1/1e/01/b11e0152849fbf8f857740221b44f54a.jpg"><h4>Macadamia</h4></div>
+<div class="crop-item"><img src="https://i.pinimg.com/736x/b1/c0/0f/b1c00f2b80f66472106b6e28d3322b34.jpg"><h4>Chia Seeds</h4></div>
+<div class="crop-item"><img src="https://i.pinimg.com/1200x/e6/b5/a1/e6b5a165009edde43d0a1487ffaf8116.jpg"><h4>Mushrooms</h4></div>
+<div class="crop-item"><img src="https://i.pinimg.com/1200x/45/57/d0/4557d037dfb0fe87323c444346659b1c.jpg"><h4>Exotic Herbs</h4></div>
+</div>
+</section>
+
+<section id="tea">
+<h2>Tea Export</h2>
+<p>CBS Logistics Limited provides end-to-end tea export solutions, connecting Kenyan tea producers to global markets with efficiency, compliance, and quality assurance at the core. We handle the sourcing, grading, packaging, documentation, and international logistics of premium Kenyan teas, ensuring strict adherence to destination market standards. Our export operations are designed to guarantee product traceability, consistent quality, and timely delivery under FOB and CIF terms, enabling our partners to access reliable, transparent, and sustainable tea supply chains worldwide</p>
+
+<div class="process-box">
+<div class="process-steps">
+<div class="progress" id="progress"></div>
+<div class="step active" data-i="0"><i class="fas fa-leaf"></i></div>
+<div class="step" data-i="1"><i class="fas fa-filter"></i></div>
+<div class="step" data-i="2"><i class="fas fa-box-open"></i></div>
+<div class="step" data-i="3"><i class="fas fa-barcode"></i></div>
+<div class="step" data-i="4"><i class="fas fa-ship"></i></div>
+</div>
+<div id="processText"></div>
+</div>
+
+<h3>Tea Grades & Export Specifications</h3>
+<div class="table-wrap">
+<table>
+<thead><tr><th>Tea Type</th><th>Grades</th><th>Profile</th><th>Packaging</th><th>Markets</th></tr></thead>
+<tbody>
+<tr><td>Black CTC</td><td>D1, PF1</td><td>Strong & brisk</td><td>Paper sacks</td><td>Africa, Middle East</td></tr>
+<tr><td>Orthodox</td><td>BP1, OP</td><td>Full-bodied</td><td>Cartons</td><td>EU, Asia</td></tr>
+<tr><td>Purple Tea</td><td>Premium</td><td>Antioxidant-rich</td><td>Vacuum packs</td><td>Global</td></tr>
+<tr><td>Green Tea</td><td>Whole leaf</td><td>Delicate</td><td>Retail packs</td><td>Asia, EU</td></tr>
+</tbody>
+</table>
+</div>
+
+<h3>Tea Export Inquiry</h3>
+<form action="mailto:info@cbs-l.com" method="POST" enctype="text/plain">
+<input type="hidden" name="_subject" value="New Tea Export Inquiry – CBS Logistics">
+<input type="text" name="company" placeholder="Company Name" required style="width:100%;padding:14px;margin-bottom:12px">
+<input type="email" name="email" placeholder="Business Email" required style="width:100%;padding:14px;margin-bottom:12px">
+<textarea name="message" rows="5" placeholder="Tea type, grade, quantity, destination" style="width:100%;padding:14px"></textarea>
+<button class="btn" type="submit">Submit Inquiry</button>
+</form>
+</section>
+
+<section id="contact">
+<h2>Contact Us</h2>
+<p>Email: info@cbs-l.com | Phone: +254 728 608 401 | Nairobi, Kenya</p>
+<iframe src="https://www.google.com/maps?q=Nairobi%20Kenya&output=embed" width="100%" height="350" style="border:0;border-radius:14px"></iframe>
+</section>
+
+<footer class="footer">
+<div class="footer-grid">
+<div>
+<div class="footer-logo"><img src="png_cbsl_logo_-removebg-preview.png"></div>
+<p>Integrated cold chain logistics & global exports.</p>
+</div>
+<div>
+<h4>Important Links</h4>
+<a href="#about">About</a>
+<a href="#services">Services</a>
+<a href="#crops">Crops</a>
+<a href="#tea">Tea Export</a>
+</div>
+<div>
+<h4>Contact</h4>
+<p>Email: info@cbs-l.com</p>
+<p>Phone: +254 728 608 401</p>
+</div>
+</div>
+<div class="footer-bottom">© 2025 CBS Logistics Limited. All Rights Reserved.</div>
+<div>
+  <h4>Follow Us</h4>
+  <div class="footer-social">
+    <a href="https://www.facebook.com/profile.php?id=61586586574551"><i class="fab fa-facebook-f"></i></a>
+    <a href="https://linkedn.com/company/yourpage"><i class="fab fa-linkedin-in"></i></a>
+    <a href="https://tiktk.com/@yourpage"><i class="fab fa-tiktok"></i></a>
+    <a href="https://twittr.com/yourpage"><i class="fab fa-x-twitter"></i></a>
+  </div>
+</footer>
+
+<a href="https://wa.me/254728608401?text=Hello%20CBS%20Logistics%2C%20I%20am%20interested%20in%20your%20services"
+   class="whatsapp-float">
+   <i class="fab fa-whatsapp"></i>
+</a>
+<!-- VOICE AUDIO -->
+<audio id="voicePrompt">
+  <source src="cbs .mp4" type="audio/mpeg">
+</audio>
+
+
+<script>
+const navLinks=document.getElementById('navLinks');
+const slides=document.querySelectorAll('.hero-slide');
+let i=0;
+setInterval(()=>{slides[i].classList.remove('active');i=(i+1)%slides.length;slides[i].classList.add('active')},5000);
+
+function toggleService(btn){
+btn.closest('.image-card').classList.toggle('active');
+}
+
+const steps=document.querySelectorAll('.step');
+const progress=document.getElementById('progress');
+const text=document.getElementById('processText');
+const data=[
+{t:"Raw Tea Intake",d:"Tea received and sampled."},
+{t:"Cleaning & Grading",d:"Quality grading and sorting."},
+{t:"Packaging",d:"Export-grade packaging."},
+{t:"Labelling",d:"Compliance labelling."},
+{t:"Export Dispatch",d:"Shipped under FOB/CIF."}
+];
+let c=0;
+function update(){
+steps.forEach((s,i)=>{s.classList.remove('active','done');if(i<c)s.classList.add('done');if(i===c)s.classList.add('active')});
+text.innerHTML=`<h3>${data[c].t}</h3><p>${data[c].d}</p>`;
+progress.style.width=(c/(steps.length-1))*100+"%";
+}
+steps.forEach(s=>s.onclick=()=>{c=parseInt(s.dataset.i);update()});
+setInterval(()=>{c=(c+1)%steps.length;update()},6000);
+update();
+
+</script>
+<script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+<script>
+  AOS.init({
+    duration: 900,
+    once: true
+  });
+
+window.addEventListener("load", () => {
+  setTimeout(() => {
+    const audio = document.getElementById("voicePrompt");
+    audio.volume = 0.6;
+    audio.play().catch(()=>{});
+  }, 7000);
+});
+
+/* Auto-close mobile nav when a link is clicked */
+document.querySelectorAll('.nav-link').forEach(link => {
+  link.addEventListener('click', () => {
+    navLinks.classList.remove('show');
+  });
+});
+
+const track = document.querySelector('.gallery-track');
+const items = document.querySelectorAll('.gallery-item');
+const leftBtn = document.querySelector('.gallery-btn.left');
+const rightBtn = document.querySelector('.gallery-btn.right');
+
+let index = 0;
+
+function updateGallery(){
+  track.style.transform = `translateX(-${index * 305}px)`;
+}
+
+rightBtn.onclick = () => {
+  index = (index + 1) % items.length;
+  updateGallery();
+};
+
+leftBtn.onclick = () => {
+  index = (index - 1 + items.length) % items.length;
+  updateGallery();
+};
+
+/* auto slide */
+setInterval(() => {
+  index = (index + 1) % items.length;
+  updateGallery();
+}, 4500);
+
+/* lightbox */
+const lightbox = document.getElementById('lightbox');
+const lightImg = document.getElementById('lightboxImg');
+
+items.forEach(item=>{
+  const img = item.querySelector('img');
+  if(img){
+    img.onclick = () => {
+      lightbox.style.display = 'flex';
+      lightImg.src = img.src;
+    };
+  }
+});
+
+document.querySelector('.lightbox .close').onclick = () => {
+  lightbox.style.display = 'none';
+};
+</script>
+</body>
+</html>
